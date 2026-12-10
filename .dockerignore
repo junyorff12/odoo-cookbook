@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.vscode
+.odoo-docker
+.venv
+venv
+__pycache__
+*.py[cod]
+*.egg-info
+node_modules
+odoo/filestore
+odoo/sessions
