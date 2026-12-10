@@ -31,6 +31,23 @@ To learn the software, we recommend the [Odoo eLearning](https://www.odoo.com/sl
 or [Scale-up, the business game](https://www.odoo.com/page/scale-up-business-game).
 Developers can start with [the developer tutorials](https://www.odoo.com/documentation/master/developer/howtos.html).
 
+## Local development with Docker
+
+With Docker Engine and the Compose plugin installed, run `python3 project.py up` from
+the repository root. This builds the development image, starts Odoo and PostgreSQL,
+and mounts the checkout so source changes are available in the container. Odoo is
+available at `http://localhost:8069`; PostgreSQL and Odoo data are kept in Docker
+volumes.
+
+Use `python3 project.py logs` to follow logs, `python3 project.py down` to stop the
+services without removing their data, or `python3 project.py rebuild` to rebuild the
+image without using the build cache. `python3 project.py configure` only regenerates
+the Compose file and Odoo configuration.
+
+Optional settings can be provided in a root `.env` file: `ODOO_PROJECT_NAME`,
+`ODOO_DB_USER`, `ODOO_DB_PASSWORD`, `ODOO_MASTER_PASSWORD`, `ODOO_PORT`,
+`ODOO_LONGPOLLING_PORT`, and `ODOO_PG_PORT`. Do not commit credentials.
+
 ## Security
 
 If you believe you have found a security issue, check our [Responsible Disclosure page](https://www.odoo.com/security-report)
